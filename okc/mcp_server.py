@@ -257,9 +257,9 @@ def compile_and_execute_nl_sql(
             prompt = (
                 "You are Open Knowledge Catalog's Governed SQL Compiler. Return ONLY a JSON object with keys "
                 '"sql" (valid read-only SQLite SELECT query using ONLY tables: customers(customer_id, customer_name, customer_email, ssn_last4, account_tier, region), '
-                "fct_quarterly_revenue(customer_id, fiscal_quarter, region, net_revenue_usd, refund_rate_pct, order_count), "
+                "fct_quarterly_revenue(customer_id, fiscal_quarter [value '2026-Q3'], region, net_revenue_usd, refund_rate_pct, order_count), "
                 "churn_feature_store(customer_id, churn_probability, days_since_last_order, spend_delta_30d_pct, open_tickets, risk_band)) "
-                'and "rationale" (one sentence explaining which certified datasets and business concepts were joined).\n\n'
+                'and "rationale" (one sentence explaining which certified datasets and business concepts were joined). Do not filter out rows with non-matching quarter strings.\n\n'
                 f"Principal: {principal}\n"
                 f"Matched Concepts: {[c['name'] for c in ctx.get('matched_concepts', [])]}\n"
                 f"Matched Metrics: {[m['name'] for m in ctx.get('matched_metrics', [])]}\n"
@@ -277,7 +277,7 @@ def compile_and_execute_nl_sql(
                 cand = str(parsed.get("sql", "")).strip()
                 if cand and not DISALLOWED_SQL_RE.search(cand):
                     test_exec = execute_governed_sql(cand, principal, tenant_id, policy)
-                    if test_exec.get("ok"):
+                    if test_exec.get("ok") and test_exec.get("row_count", 0) > 0:
                         sql_text = cand
                         rationale = str(parsed.get("rationale", rationale))
                         provider = f"amazon-bedrock:{model_id}"
