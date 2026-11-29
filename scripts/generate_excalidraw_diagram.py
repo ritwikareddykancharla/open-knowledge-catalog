@@ -1,4 +1,4 @@
-"""Generate clean AegisOps-styled Excalidraw architecture diagram (.svg + .excalidraw) for Open Knowledge Catalog."""
+"""Generate clean Excalidraw architecture diagram (.svg + .excalidraw) for Open Knowledge Catalog."""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,7 @@ DOCS_DIR = REPO_ROOT / "docs"
 WEB_DIR = REPO_ROOT / "web"
 
 BOXES: list[dict[str, Any]] = [
-    {"id": "src", "x": 36, "y": 115, "w": 236, "h": 116, "fill": "#FDECE6", "stroke": "#D94E1F",
+    {"id": "src", "x": 36, "y": 115, "w": 236, "h": 116, "fill": "#DBEAFE", "stroke": "#1D4ED8",
      "title": "Heterogeneous Data Sources", "sub": "PostgreSQL (orders, customers)\nBigQuery (fct_quarterly_revenue)\nSnowflake (sox_revenue_ledger)\nS3/Parquet + Google Drive RFCs"},
     {"id": "hf", "x": 36, "y": 262, "w": 236, "h": 95, "fill": "#FAF7F2", "stroke": "#18181B",
      "title": "113,885-Row HF Benchmark", "sub": "gretelai/text_to_sql (105,851)\nxlangai/spider (8,034 rows)\n2,500-table scale stress suite"},
@@ -19,9 +19,9 @@ BOXES: list[dict[str, Any]] = [
     {"id": "ing", "x": 340, "y": 115, "w": 264, "h": 116, "fill": "#FEF3C7", "stroke": "#D97706",
      "title": "Go Ingestor & Event Stream", "sub": "Partitioned Kafka / Redpanda log\nSHA-256 idempotent O(1) skip\n76,849 tbl/s incremental skip\nRetry Queue + DLQ (100% recov.)"},
     {"id": "evo", "x": 340, "y": 262, "w": 264, "h": 95, "fill": "#FEE2E2", "stroke": "#DC2626",
-     "title": "Schema Evolution Watcher", "sub": "Detects total_amount -> gross_amount\nVersioned snapshots (v1 -> v2)\nCache invalidation + Agent notify"},
+     "title": "Schema Evolution Watcher", "sub": "Detects total_amount → gross_amount\nVersioned snapshots (v1 → v2)\nCache invalidation + Agent notify"},
 
-    {"id": "kg", "x": 674, "y": 115, "w": 266, "h": 116, "fill": "#DBEAFE", "stroke": "#1D4ED8",
+    {"id": "kg", "x": 674, "y": 115, "w": 266, "h": 116, "fill": "#CCFBF1", "stroke": "#0F766E",
      "title": "Metadata & Knowledge Graph", "sub": "PostgreSQL + pgvector (768-dim)\nBusiness Concepts & Certified KPIs\nColumn-level Lineage DAG (0.007ms)\nMulti-tenant isolation (acme/globex)"},
     {"id": "gov", "x": 674, "y": 262, "w": 266, "h": 95, "fill": "#D1FAE5", "stroke": "#059669",
      "title": "RBAC / ABAC Policy Engine", "sub": "Pre-filter authorization (0.0% leak)\nAuto-PII & SOX column masking\nImmutable append-only Audit Log"},

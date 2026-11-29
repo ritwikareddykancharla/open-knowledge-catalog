@@ -34,7 +34,7 @@
   <rect x="1096.0" y="224.2" width="80" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
   <text x="1136.0" y="236.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">REST / MCP</text>
   <rect x="40" y="119" width="236" height="116" rx="8" fill="#18181B"/>
-  <rect x="36" y="115" width="236" height="116" rx="8" fill="#FDECE6" stroke="#D94E1F" stroke-width="2.2"/>
+  <rect x="36" y="115" width="236" height="116" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
   <text x="50" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Heterogeneous Data Sources</text>
   <text x="50" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">PostgreSQL (orders, customers)</text>
   <text x="50" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">BigQuery (fct_quarterly_revenue)</text>
@@ -56,11 +56,11 @@
   <rect x="344" y="266" width="264" height="95" rx="8" fill="#18181B"/>
   <rect x="340" y="262" width="264" height="95" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
   <text x="354" y="288" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Schema Evolution Watcher</text>
-  <text x="354" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Detects total_amount -&gt; gross_amount</text>
-  <text x="354" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Versioned snapshots (v1 -&gt; v2)</text>
+  <text x="354" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Detects total_amount → gross_amount</text>
+  <text x="354" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Versioned snapshots (v1 → v2)</text>
   <text x="354" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Cache invalidation + Agent notify</text>
   <rect x="678" y="119" width="266" height="116" rx="8" fill="#18181B"/>
-  <rect x="674" y="115" width="266" height="116" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <rect x="674" y="115" width="266" height="116" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="2.2"/>
   <text x="688" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Metadata &amp; Knowledge Graph</text>
   <text x="688" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">PostgreSQL + pgvector (768-dim)</text>
   <text x="688" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Business Concepts &amp; Certified KPIs</text>

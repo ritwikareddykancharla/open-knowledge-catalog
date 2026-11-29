@@ -19,10 +19,10 @@
       --border: #18181B;
       --shadow: 4px 4px 0px #18181B;
       --shadow-sm: 2px 2px 0px #18181B;
-      --accent: #D94E1F;
-      --accent-soft: #FDECE6;
-      --blue: #1D4ED8;
-      --blue-soft: #DBEAFE;
+      --accent: #1D4ED8;
+      --accent-soft: #DBEAFE;
+      --blue: #0F766E;
+      --blue-soft: #CCFBF1;
       --pass: #059669;
       --pass-soft: #D1FAE5;
       --fail: #DC2626;
@@ -45,10 +45,10 @@
       --border: #52525B;
       --shadow: 4px 4px 0px #000000;
       --shadow-sm: 2px 2px 0px #000000;
-      --accent: #FF6B35;
-      --accent-soft: #3B1D14;
-      --blue: #60A5FA;
-      --blue-soft: #1E293B;
+      --accent: #60A5FA;
+      --accent-soft: #1E3A8A;
+      --blue: #2DD4BF;
+      --blue-soft: #134E4A;
       --pass: #34D399;
       --pass-soft: #064E3B;
       --fail: #F87171;
@@ -275,10 +275,11 @@
         Open Knowledge Catalog
       </a>
       <div class="nav-links">
-        <a class="nav-pill" href="#evolution">Schema Evolution</a>
-        <a class="nav-pill" href="#retrieval">Hybrid Retrieval &amp; RBAC</a>
-        <a class="nav-pill" href="#mcp">MCP Server</a>
-        <a class="nav-pill" href="#benchmarks">8 Benchmarks</a>
+        <a class="nav-pill" href="#problem">Problem</a>
+        <a class="nav-pill" href="#architecture">Architecture</a>
+        <a class="nav-pill" href="#implementation">Implementation</a>
+        <a class="nav-pill" href="#evolution">Live Demo</a>
+        <a class="nav-pill" href="#benchmarks">Benchmarks</a>
         <button class="btn btn-secondary" id="theme-btn" onclick="toggleTheme()">Dark Mode</button>
       </div>
     </div>
@@ -286,13 +287,13 @@
 
   <nav class="sticky-toc" aria-label="Section Navigation">
     <div class="container sticky-toc-inner">
-      <span class="toc-label">Jump To:</span>
+      <span class="toc-label">Chapters:</span>
       <a class="toc-chip" href="#problem">01 · Problem</a>
-      <a class="toc-chip" href="#evolution">02 · Schema Evolution</a>
-      <a class="toc-chip" href="#retrieval">03 · Hybrid Retrieval &amp; SQL</a>
-      <a class="toc-chip" href="#mcp">04 · MCP &amp; Audit</a>
-      <a class="toc-chip" href="#benchmarks">05 · 8 Benchmarks</a>
-      <a class="toc-chip" href="#architecture">06 · Architecture</a>
+      <a class="toc-chip" href="#architecture">02 · Architecture</a>
+      <a class="toc-chip" href="#implementation">03 · Implementation</a>
+      <a class="toc-chip" href="#tradeoffs">04 · Trade-Offs</a>
+      <a class="toc-chip" href="#evolution">05 · Live Demo</a>
+      <a class="toc-chip" href="#benchmarks">06 · Benchmarks</a>
     </div>
   </nav>
 
@@ -431,9 +432,98 @@
       </div>
     </section>
 
-    <!-- §02 KILLER FEATURE: LIVE SCHEMA EVOLUTION -->
+    <!-- §02 ARCHITECTURE -->
+    <section class="section" id="architecture">
+      <div class="section-kicker">02 · Architecture</div>
+      <h2>End-to-End Distributed Metadata &amp; Semantic Context Architecture</h2>
+      <p class="section-intro">
+        Open Knowledge Catalog separates high-throughput distributed ingestion (Go partitioned workers + Kafka/Redpanda CDC + DLQ) from semantic intelligence (PostgreSQL + <span class="mono">pgvector</span> Knowledge Graph, pre-filter RBAC/ABAC, and MCP JSON-RPC 2.0 serving).
+      </p>
+      <div class="arch-toolbar">
+        <span class="mono" style="font-size:0.74rem;font-weight:700;">Interactive Excalidraw Architecture Board</span>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="zoomArch(-0.15)">Zoom Out</button>
+          <button class="btn btn-secondary mono" id="arch-pct" onclick="zoomArch(0, true)">100%</button>
+          <button class="btn btn-secondary" onclick="zoomArch(0.15)">Zoom In</button>
+          <a class="btn btn-primary" href="/architecture.excalidraw" download="open-knowledge-catalog.excalidraw">Download .excalidraw</a>
+        </div>
+      </div>
+      <div class="arch-viewport">
+        <img id="arch-img" class="arch-img" src="/architecture.svg?v=cobalt" alt="Open Knowledge Catalog Architecture Diagram" />
+      </div>
+    </section>
+
+    <!-- §03 IMPLEMENTATION DEEP DIVE -->
+    <section class="section" id="implementation">
+      <div class="section-kicker">03 · Implementation</div>
+      <h2>How the Distributed Ingestion, Ontology Storage, and MCP Contracts Work in Code</h2>
+      <p class="section-intro">
+        Every subsystem is implemented directly in this repository — from the race-tested Go partitioned ingestor (<span class="mono">services/ingestor-go/main.go</span>) to the PostgreSQL + <span class="mono">pgvector</span> graph DDL (<span class="mono">infra/postgres_schema.sql</span>) and JSON-RPC 2.0 MCP server (<span class="mono">okc/mcp_server.py</span>).
+      </p>
+      <div class="grid-equal">
+        <div class="card">
+          <span class="tag tag-accent" style="margin-bottom:0.5rem;">Go · services/ingestor-go/main.go</span>
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:0.45rem;">Content-Addressed SHA-256 Incremental Worker</h3>
+          <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:0.65rem;">Canonicalizes columns, skips unchanged schemas in O(1), retries transient timeouts with backoff, and isolates poison pills in a Dead-Letter Queue.</p>
+          <pre class="code-panel">func ComputeSchemaHash(s SchemaSnapshot) string {
+  cols := append([]ColumnSpec(nil), s.Columns...)
+  sort.Slice(cols, func(i, j int) bool { return cols[i].Name &lt; cols[j].Name })
+  raw, _ := json.Marshal(struct{ T, U string; C []ColumnSpec }{s.TenantID, s.AssetURN, cols})
+  sum := sha256.Sum256(raw)
+  return hex.EncodeToString(sum[:]) // O(1) idempotent skip when unchanged
+}</pre>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue" style="margin-bottom:0.5rem;">SQL · infra/postgres_schema.sql</span>
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:0.45rem;">Multi-Tenant Metadata + pgvector + Knowledge Graph</h3>
+          <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:0.65rem;">Stores versioned asset snapshots, 768-dim vector embeddings, typed ontology edges (<span class="mono">MAPS_TO</span>, <span class="mono">DERIVED_FROM</span>, <span class="mono">JOINABLE_ON</span>), and immutable RBAC audit rows.</p>
+          <pre class="code-panel">CREATE TABLE metadata_assets (
+  asset_urn   TEXT PRIMARY KEY,
+  tenant_id   TEXT NOT NULL,     -- Hard multi-tenant isolation key
+  source_type TEXT NOT NULL,     -- postgresql | bigquery | snowflake | s3 | drive
+  schema_hash TEXT NOT NULL,     -- Incremental CDC diff anchor
+  version     INTEGER DEFAULT 1, -- Monotonic schema evolution version
+  embedding   vector(768)        -- pgvector semantic retrieval index
+);</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- §04 TRADE-OFFS -->
+    <section class="section" id="tradeoffs">
+      <div class="section-kicker">04 · Trade-Offs</div>
+      <h2>Distributed Systems Trade-Offs &amp; Design Decisions</h2>
+      <p class="section-intro">
+        Building production metadata infrastructure means making deliberate choices around security boundaries, ingestion cost, and consistency guarantees.
+      </p>
+      <div class="problem-grid">
+        <div class="problem-card" style="border-top-color:var(--accent);">
+          <div>
+            <span class="tag tag-accent">Trade-Off 01 · Pre-Filter RBAC</span>
+            <h3>Policy Filtering Before Ranking</h3>
+            <p>Post-filtering top-K vector hits risks empty results when restricted tables crowd the top ranks and leaks metadata existence. Running tenant + RBAC/ABAC pre-filtering over indexed assets guarantees <strong>0.0% unauthorized retrieval</strong> while preserving top-K recall.</p>
+          </div>
+        </div>
+        <div class="problem-card" style="border-top-color:var(--pass);">
+          <div>
+            <span class="tag tag-pass">Trade-Off 02 · Incremental Hashing</span>
+            <h3>SHA-256 Skip vs. Full Re-Crawls</h3>
+            <p>Full warehouse re-ingestion wastes compute and thrashes vector indices. Computing a canonical SHA-256 over sorted column definitions lets unchanged schemas short-circuit in <strong>O(1) at 76,849 tables/sec</strong>, emitting CDC events only on genuine drift.</p>
+          </div>
+        </div>
+        <div class="problem-card" style="border-top-color:var(--blue);">
+          <div>
+            <span class="tag tag-blue">Trade-Off 03 · Go + Python Split</span>
+            <h3>Distributed Infra vs. Semantic AI</h3>
+            <p>High-concurrency partitioned connectors, offset tracking, retry queues, and DLQ workers belong in <strong>Go</strong> (<span class="mono">services/ingestor-go</span>, tested with <span class="mono">go test -race</span>), while ontology mapping, hybrid retrieval, MCP serving, and Bedrock SQL live cleanly in <strong>Python</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §05 LIVE DEMO: SCHEMA EVOLUTION -->
     <section class="section" id="evolution">
-      <div class="section-kicker">§02 · Killer Feature — Live Schema Evolution &amp; CDC Propagation</div>
+      <div class="section-kicker">05 · Live Demo A — Schema Evolution &amp; CDC Propagation</div>
       <h2>Rename <span class="mono">orders.total_amount → gross_amount</span> and watch the entire catalog react</h2>
       <p class="section-intro">
         Trigger a real schema mutation below. The catalog emits a partitioned CDC event, creates an immutable versioned metadata snapshot, updates semantic mappings, traverses column lineage across PostgreSQL → BigQuery / Snowflake / S3 → AI Agents, invalidates stale caches, and dispatches MCP context-update notifications.
@@ -488,9 +578,9 @@
       </div>
     </section>
 
-    <!-- §03 HYBRID RETRIEVAL + MULTI-TENANT RBAC + BEDROCK SQL -->
+    <!-- §05B HYBRID RETRIEVAL + MULTI-TENANT RBAC + BEDROCK SQL -->
     <section class="section" id="retrieval">
-      <div class="section-kicker">§03 · Permission-Aware Hybrid Retrieval &amp; Live Governed SQL</div>
+      <div class="section-kicker">05 · Live Demo B — Permission-Aware Hybrid Retrieval &amp; Governed SQL</div>
       <h2>Ask the exact multi-source enterprise question across 5 connectors &amp; 2 isolated tenants</h2>
       <p class="section-intro">
         Switch between <strong>analytics_agent</strong>, <strong>support_agent</strong> (blocked from Snowflake SOX &amp; restricted PII), <strong>finance_admin</strong> (audit-logged unmasked access), or tenant <strong>globex_fin</strong> (strict multi-tenant isolation) to see policy-aware context assembly and live Amazon Bedrock Nova Lite SQL execution.
@@ -560,9 +650,9 @@
       </div>
     </section>
 
-    <!-- §04 LIVE MCP SERVER & GOVERNANCE AUDIT LOG -->
+    <!-- §05C LIVE MCP SERVER & GOVERNANCE AUDIT LOG -->
     <section class="section" id="mcp">
-      <div class="section-kicker">§04 · Live MCP JSON-RPC 2.0 Server &amp; Immutable Audit Log</div>
+      <div class="section-kicker">05 · Live Demo C — MCP JSON-RPC 2.0 Server &amp; Immutable Audit Log</div>
       <h2>Inspect real Model Context Protocol tool calls &amp; zero-trust audit trails</h2>
       <p class="section-intro">
         AI agents connect over standard <strong>MCP JSON-RPC 2.0</strong> (<span class="mono">POST /api/mcp</span> or <span class="mono">okc mcp-stdio</span>). Click any tool below to send a live JSON-RPC request and inspect the immutable governance audit trail.
@@ -601,9 +691,9 @@
       </div>
     </section>
 
-    <!-- §05 ALL 8 REPRODUCIBLE BENCHMARKS -->
+    <!-- §06 ALL 8 REPRODUCIBLE BENCHMARKS -->
     <section class="section" id="benchmarks">
-      <div class="section-kicker">§05 · Reproducible 8-Metric Systems &amp; AI Benchmark Suite</div>
+      <div class="section-kicker">06 · Benchmarks — 8-Metric Systems &amp; AI Evaluation</div>
       <h2>Measured over 113,885 Hugging Face SQL records + 2,500-table stress corpus</h2>
       <p class="section-intro">
         Every metric below is reproduced directly by <span class="mono">benchmarks/run_benchmarks.py</span> using DuckDB over <span class="mono">gretelai/synthetic_text_to_sql</span> (105,851 rows, 100 domains) + <span class="mono">xlangai/spider</span> (8,034 rows) + concurrent 8-worker fault injection &amp; 16-thread load testing.
@@ -618,58 +708,13 @@
         </table>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <div class="table-wrap">
         <table class="tbl">
           <thead>
             <tr><th>Retrieval Strategy (200-Query Eval)</th><th>Recall@10</th><th>NDCG@10</th><th>p50 Latency</th><th>p95 Latency</th></tr>
           </thead>
           <tbody id="ablation-tbody"></tbody>
         </table>
-      </div>
-
-      <div class="problem-grid">
-        <div class="problem-card" style="border-top-color:var(--blue);">
-          <div>
-            <span class="tag tag-blue">Trade-Off 01 · Pre-Filter RBAC</span>
-            <h3>Why Policy Filtering Runs Before Ranking</h3>
-            <p>Post-filtering top-K vector hits risks empty results when restricted tables crowd the top ranks and leaks metadata existence. Running tenant + RBAC/ABAC pre-filtering over indexed assets guarantees <strong>0.0% unauthorized retrieval</strong> while preserving top-K recall.</p>
-          </div>
-        </div>
-        <div class="problem-card" style="border-top-color:var(--pass);">
-          <div>
-            <span class="tag tag-pass">Trade-Off 02 · Incremental Hashing</span>
-            <h3>Why Content-Addressed SHA-256 Beats Full Re-Crawls</h3>
-            <p>Full warehouse re-ingestion wastes compute and thrashes vector indices. Computing a canonical SHA-256 over sorted column definitions lets unchanged schemas short-circuit in <strong>O(1) at 76,849 tables/sec</strong>, emitting CDC events only on genuine drift.</p>
-          </div>
-        </div>
-        <div class="problem-card" style="border-top-color:var(--warn);">
-          <div>
-            <span class="tag tag-warn">Trade-Off 03 · Go + Python Split</span>
-            <h3>Separating Distributed Infra from Semantic AI</h3>
-            <p>High-concurrency partitioned connectors, offset tracking, retry queues, and DLQ workers belong in <strong>Go</strong> (<span class="mono">services/ingestor-go</span>, tested with <span class="mono">go test -race</span>), while semantic ontology mapping, hybrid retrieval, MCP serving, and Bedrock SQL live cleanly in <strong>Python</strong>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- §06 ARCHITECTURE -->
-    <section class="section" id="architecture">
-      <div class="section-kicker">§06 · End-to-End Distributed Architecture</div>
-      <h2>Multi-Plane Infrastructure &amp; Semantic Context Architecture</h2>
-      <p class="section-intro">
-        Includes Go concurrent ingestion worker (<span class="mono">services/ingestor-go</span>), PostgreSQL + <span class="mono">pgvector</span> DDL, Docker Compose (Redpanda/Kafka + Redis + Postgres), and serverless AWS CloudFront + Lambda deployment.
-      </p>
-      <div class="arch-toolbar">
-        <span class="mono" style="font-size:0.74rem;font-weight:700;">Interactive Excalidraw Architecture Board</span>
-        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-          <button class="btn btn-secondary" onclick="zoomArch(-0.15)">Zoom Out</button>
-          <button class="btn btn-secondary mono" id="arch-pct" onclick="zoomArch(0, true)">100%</button>
-          <button class="btn btn-secondary" onclick="zoomArch(0.15)">Zoom In</button>
-          <a class="btn btn-primary" href="/architecture.excalidraw" download="open-knowledge-catalog.excalidraw">Download .excalidraw</a>
-        </div>
-      </div>
-      <div class="arch-viewport">
-        <img id="arch-img" class="arch-img" src="/architecture.svg" alt="Open Knowledge Catalog Architecture Diagram" />
       </div>
     </section>
   </main>
