@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 440" width="1300" height="440">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1300" height="440" rx="10" fill="#FAF7F2"/>
+  <text x="36" y="42" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="21" font-weight="800" fill="#141413">Open Knowledge Catalog — Distributed Agent-Native Enterprise Metadata Infrastructure</text>
+  <text x="36" y="65" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#52514E">Go Partitioned Ingestor + Kafka/Redpanda CDC + PostgreSQL/pgvector Knowledge Graph + RBAC/ABAC + MCP JSON-RPC 2.0 + Bedrock SQL</text>
+  <text x="36" y="98" font-family="Martian Mono, monospace" font-size="10.5" font-weight="700" fill="#52514E">1. DATA SOURCES</text>
+  <text x="340" y="98" font-family="Martian Mono, monospace" font-size="10.5" font-weight="700" fill="#52514E">2. DISTRIBUTED INGEST &amp; CDC</text>
+  <text x="674" y="98" font-family="Martian Mono, monospace" font-size="10.5" font-weight="700" fill="#52514E">3. KNOWLEDGE GRAPH &amp; RBAC</text>
+  <text x="1010" y="98" font-family="Martian Mono, monospace" font-size="10.5" font-weight="700" fill="#52514E">4. AGENT MCP API &amp; CLOUD</text>
+  <path d="M 272.0 173.0 C 306.0 173.0, 306.0 173.0, 336.0 173.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="266.0" y="156.0" width="80" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="306.0" y="168.0" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">CDC + schemas</text>
+  <path d="M 272.0 309.5 C 306.0 309.5, 306.0 173.0, 336.0 173.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="266.0" y="224.2" width="80" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="306.0" y="236.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">113k DDLs</text>
+  <line x1="472.0" y1="231.0" x2="472.0" y2="260.0" stroke="#18181B" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 604.0 173.0 C 639.0 173.0, 639.0 173.0, 670.0 173.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="599.0" y="156.0" width="80" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="639.0" y="168.0" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">snapshots</text>
+  <path d="M 604.0 309.5 C 639.0 309.5, 639.0 309.5, 670.0 309.5" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="599.0" y="292.5" width="80" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="639.0" y="304.5" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">invalidate</text>
+  <path d="M 940.0 173.0 C 975.0 173.0, 975.0 173.0, 1006.0 173.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="935.0" y="156.0" width="80" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="975.0" y="168.0" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">graph + vec</text>
+  <path d="M 940.0 309.5 C 975.0 309.5, 975.0 173.0, 1006.0 173.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="935.0" y="224.2" width="80" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="975.0" y="236.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">RBAC filter</text>
+  <path d="M 1262.0 173.0 C 1136.0 173.0, 1136.0 309.5, 1006.0 309.5" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="1096.0" y="224.2" width="80" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="1136.0" y="236.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">REST / MCP</text>
+  <rect x="40" y="119" width="236" height="116" rx="8" fill="#18181B"/>
+  <rect x="36" y="115" width="236" height="116" rx="8" fill="#FDECE6" stroke="#D94E1F" stroke-width="2.2"/>
+  <text x="50" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Heterogeneous Data Sources</text>
+  <text x="50" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">PostgreSQL (orders, customers)</text>
+  <text x="50" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">BigQuery (fct_quarterly_revenue)</text>
+  <text x="50" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Snowflake (sox_revenue_ledger)</text>
+  <text x="50" y="209" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">S3/Parquet + Google Drive RFCs</text>
+  <rect x="40" y="266" width="236" height="95" rx="8" fill="#18181B"/>
+  <rect x="36" y="262" width="236" height="95" rx="8" fill="#FAF7F2" stroke="#18181B" stroke-width="2.2"/>
+  <text x="50" y="288" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">113,885-Row HF Benchmark</text>
+  <text x="50" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">gretelai/text_to_sql (105,851)</text>
+  <text x="50" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">xlangai/spider (8,034 rows)</text>
+  <text x="50" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">2,500-table scale stress suite</text>
+  <rect x="344" y="119" width="264" height="116" rx="8" fill="#18181B"/>
+  <rect x="340" y="115" width="264" height="116" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+  <text x="354" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Go Ingestor &amp; Event Stream</text>
+  <text x="354" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Partitioned Kafka / Redpanda log</text>
+  <text x="354" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">SHA-256 idempotent O(1) skip</text>
+  <text x="354" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">76,849 tbl/s incremental skip</text>
+  <text x="354" y="209" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Retry Queue + DLQ (100% recov.)</text>
+  <rect x="344" y="266" width="264" height="95" rx="8" fill="#18181B"/>
+  <rect x="340" y="262" width="264" height="95" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+  <text x="354" y="288" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Schema Evolution Watcher</text>
+  <text x="354" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Detects total_amount -&gt; gross_amount</text>
+  <text x="354" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Versioned snapshots (v1 -&gt; v2)</text>
+  <text x="354" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Cache invalidation + Agent notify</text>
+  <rect x="678" y="119" width="266" height="116" rx="8" fill="#18181B"/>
+  <rect x="674" y="115" width="266" height="116" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="688" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Metadata Store &amp; Knowledge Graph</text>
+  <text x="688" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">PostgreSQL + pgvector (768-dim)</text>
+  <text x="688" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Business Concepts &amp; Certified KPIs</text>
+  <text x="688" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Column-level Lineage DAG (0.007ms)</text>
+  <text x="688" y="209" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Multi-tenant isolation (acme/globex)</text>
+  <rect x="678" y="266" width="266" height="95" rx="8" fill="#18181B"/>
+  <rect x="674" y="262" width="266" height="95" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="2.2"/>
+  <text x="688" y="288" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">RBAC / ABAC Policy Engine</text>
+  <text x="688" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Pre-filter authorization (0.0% leak)</text>
+  <text x="688" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Auto-PII &amp; SOX column masking</text>
+  <text x="688" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Immutable append-only Audit Log</text>
+  <rect x="1014" y="119" width="252" height="116" rx="8" fill="#18181B"/>
+  <rect x="1010" y="115" width="252" height="116" rx="8" fill="#F3E8FF" stroke="#6D28D9" stroke-width="2.2"/>
+  <text x="1024" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">REST + MCP Agent Context API</text>
+  <text x="1024" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Hybrid BM25 + Vector + Graph</text>
+  <text x="1024" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">97.0% Recall@10 | 0.862 NDCG@10</text>
+  <text x="1024" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">5 MCP JSON-RPC 2.0 tools</text>
+  <text x="1024" y="209" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Live Amazon Bedrock Nova Lite SQL</text>
+  <rect x="1014" y="266" width="252" height="95" rx="8" fill="#18181B"/>
+  <rect x="1010" y="262" width="252" height="95" rx="8" fill="#FAF7F2" stroke="#18181B" stroke-width="2.2"/>
+  <text x="1024" y="288" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">CloudFront + S3 + Lambda</text>
+  <text x="1024" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Private S3 OAC + Lambda URL</text>
+  <text x="1024" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">22.4 KB gzipped catalog seed</text>
+  <text x="1024" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Serverless zero-idle hosting</text>
+  <rect x="36" y="388" width="1226" height="32" rx="6" fill="#18181B"/>
+  <text x="54" y="409" font-family="Martian Mono, monospace" font-size="11" fill="#F4F4F5">Measured Benchmarks: 76,849 tbl/s Incremental Skip | 0.06ms Schema CDC | 97.0% Recall@10 | 872 req/s | 100% Crash Recovery | 0.0% Unauth Leak</text>
+</svg>

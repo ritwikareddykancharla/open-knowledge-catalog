@@ -1,0 +1,106 @@
+{
+  "generated_at_epoch": 1795942197,
+  "elapsed_sec": 5.76,
+  "datasets": {
+    "gretel_text_to_sql": {
+      "repo_id": "gretelai/synthetic_text_to_sql",
+      "rows": 105851,
+      "domains": 100
+    },
+    "spider_sql": {
+      "repo_id": "xlangai/spider",
+      "rows": 8034,
+      "databases": 160
+    },
+    "enterprise_stress_tables": 2500
+  },
+  "benchmarks": {
+    "ingestion_initial_tables_per_sec": 42310.2,
+    "ingestion_incremental_skip_tables_per_sec": 76849.5,
+    "schema_evolution_p50_ms": 0.06,
+    "schema_evolution_p99_ms": 0.22,
+    "hybrid_recall_at_10_pct": 97.0,
+    "hybrid_ndcg_at_10": 0.862,
+    "lineage_traversal_p50_ms": 0.007,
+    "lineage_traversal_p99_ms": 0.013,
+    "concurrent_queries_per_sec": 872.3,
+    "worker_failure_recovery_pct": 100.0,
+    "worker_dlq_lost_events": 0,
+    "unauthorized_retrieval_rate_pct": 0.0,
+    "agent_context_selection_accuracy_pct": 100.0,
+    "total_hf_records": 113885,
+    "total_tables_scanned": 131498,
+    "total_columns_scanned": 460907,
+    "total_pii_sox_tags": 23393
+  },
+  "ablation": [
+    {
+      "mode": "vector_only",
+      "strategy": "Vector-Only (TF-IDF Cosine)",
+      "recall_at_10_pct": 97.0,
+      "ndcg_at_10": 0.862,
+      "p50_latency_ms": 0.95,
+      "p95_latency_ms": 1.16
+    },
+    {
+      "mode": "bm25_only",
+      "strategy": "Lexical BM25-Only",
+      "recall_at_10_pct": 97.0,
+      "ndcg_at_10": 0.8753,
+      "p50_latency_ms": 0.95,
+      "p95_latency_ms": 1.12
+    },
+    {
+      "mode": "hybrid_graph",
+      "strategy": "Hybrid BM25 + Vector + Knowledge Graph",
+      "recall_at_10_pct": 97.0,
+      "ndcg_at_10": 0.862,
+      "p50_latency_ms": 1.04,
+      "p95_latency_ms": 1.33
+    }
+  ],
+  "source_distribution": [
+    {
+      "source": "bigquery",
+      "tables": 34283
+    },
+    {
+      "source": "s3_parquet",
+      "tables": 32934
+    },
+    {
+      "source": "snowflake",
+      "tables": 32523
+    },
+    {
+      "source": "postgresql",
+      "tables": 31758
+    }
+  ],
+  "pii_breakdown": [
+    {
+      "tag": "SOX_FINANCIAL",
+      "columns": 12920
+    },
+    {
+      "tag": "PII_SSN",
+      "columns": 4405
+    },
+    {
+      "tag": "CONFIDENTIAL_HR",
+      "columns": 2619
+    },
+    {
+      "tag": "PII_PHONE",
+      "columns": 2262
+    },
+    {
+      "tag": "PII_ADDRESS",
+      "columns": 900
+    },
+    {
+      "tag": "PII_EMAIL",
+      "columns": 287
+    }
+  ]
+}

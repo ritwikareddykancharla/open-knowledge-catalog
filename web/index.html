@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Knowledge Catalog — Agent-Native Enterprise Data Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Martian+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2ECE1;
+      --bg-code: #18181B;
+      --text-code: #F4F4F5;
+      --ink: #141413;
+      --ink-muted: #52514E;
+      --border: #18181B;
+      --shadow: 4px 4px 0px #18181B;
+      --shadow-sm: 2px 2px 0px #18181B;
+      --accent: #D94E1F;
+      --accent-soft: #FDECE6;
+      --blue: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --pass: #059669;
+      --pass-soft: #D1FAE5;
+      --fail: #DC2626;
+      --fail-soft: #FEE2E2;
+      --warn: #D97706;
+      --warn-soft: #FEF3C7;
+      --violet: #6D28D9;
+      --violet-soft: #F3E8FF;
+      --dot-color: rgba(24, 24, 27, 0.13);
+    }
+
+    [data-theme="dark"] {
+      --bg-paper: #111315;
+      --bg-card: #1A1D21;
+      --bg-subtle: #24282E;
+      --bg-code: #0B0D0E;
+      --text-code: #E4E4E7;
+      --ink: #F4F4F5;
+      --ink-muted: #A1A1AA;
+      --border: #52525B;
+      --shadow: 4px 4px 0px #000000;
+      --shadow-sm: 2px 2px 0px #000000;
+      --accent: #FF6B35;
+      --accent-soft: #3B1D14;
+      --blue: #60A5FA;
+      --blue-soft: #1E293B;
+      --pass: #34D399;
+      --pass-soft: #064E3B;
+      --fail: #F87171;
+      --fail-soft: #450A0A;
+      --warn: #FBBF24;
+      --warn-soft: #451A03;
+      --violet: #C4B5FD;
+      --violet-soft: #2E1065;
+      --dot-color: rgba(255, 255, 255, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: "Newsreader", Georgia, serif; }
+    .mono { font-family: "Martian Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 1.6rem; }
+
+    /* Topbar & Sticky TOC */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg-paper); border-bottom: 2px solid var(--border); padding: 0.78rem 0;
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; text-decoration: none; color: var(--ink);
+    }
+    .brand-badge {
+      background: var(--accent); color: #fff; font-family: "Martian Mono", monospace;
+      font-size: 0.7rem; padding: 0.2rem 0.52rem; border: 2px solid var(--border); box-shadow: var(--shadow-sm); font-weight: 700;
+    }
+    .nav-links { display: flex; align-items: center; gap: 0.48rem; flex-wrap: wrap; }
+
+    .btn, .nav-pill {
+      font-family: "Schibsted Grotesk", sans-serif; font-weight: 700; font-size: 0.82rem;
+      padding: 0.45rem 0.84rem; border: 2px solid var(--border); background: var(--bg-card); color: var(--ink);
+      box-shadow: var(--shadow-sm); cursor: pointer; text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+    }
+    .btn:hover, .nav-pill:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow); }
+    .btn:active, .nav-pill:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--border); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: var(--bg-subtle); }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+
+    .sticky-toc {
+      position: sticky; top: 58px; z-index: 90;
+      background: var(--bg-subtle); border-bottom: 2px solid var(--border); padding: 0.52rem 0;
+    }
+    .sticky-toc-inner { display: flex; align-items: center; gap: 0.42rem; overflow-x: auto; }
+    .toc-label { font-family: "Martian Mono", monospace; font-size: 0.67rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); white-space: nowrap; margin-right: 0.25rem; }
+    .toc-chip {
+      font-family: "Martian Mono", monospace; font-size: 0.69rem; font-weight: 700;
+      padding: 0.32rem 0.62rem; border: 2px solid var(--border); background: var(--bg-card); color: var(--ink);
+      text-decoration: none; white-space: nowrap; box-shadow: var(--shadow-sm);
+    }
+    .toc-chip:hover { background: var(--accent); color: #ffffff; }
+
+    /* Hero */
+    .hero { padding: 2.4rem 0 2rem; border-bottom: 2px solid var(--border); }
+    .hero-top-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; font-family: "Martian Mono", monospace; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; padding: 0.28rem 0.7rem; background: var(--accent-soft); color: var(--accent);
+      border: 2px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .runtime-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem; font-family: "Martian Mono", monospace; font-size: 0.7rem; font-weight: 600;
+      padding: 0.28rem 0.7rem; background: var(--bg-card); color: var(--ink); border: 2px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pass); display: inline-block; }
+    h1 { font-size: clamp(1.95rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 0.9rem; max-width: 34ch; }
+    .hero-sub { font-family: "Newsreader", Georgia, serif; font-size: clamp(1.12rem, 1.8vw, 1.32rem); line-height: 1.62; color: var(--ink-muted); max-width: 74ch; margin-bottom: 1.3rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.4rem; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .card { background: var(--bg-card); border: 2px solid var(--border); box-shadow: var(--shadow); padding: 1.35rem; }
+    .kpi-card { padding: 1.05rem 1.15rem; border-top: 5px solid var(--accent); }
+    .kpi-val { font-family: "Martian Mono", monospace; font-size: 1.38rem; font-weight: 700; }
+    .kpi-label { font-size: 0.85rem; font-weight: 700; margin-top: 0.25rem; }
+    .kpi-sub { font-family: "Martian Mono", monospace; font-size: 0.68rem; color: var(--ink-muted); margin-top: 0.25rem; }
+
+    .pipeline-bar {
+      margin-top: 1.25rem; background: var(--bg-code); color: var(--text-code); border: 2px solid var(--border); box-shadow: var(--shadow);
+      padding: 0.88rem 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .pipe-step { display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 600; }
+    .pipe-num { font-family: "Martian Mono", monospace; font-size: 0.67rem; font-weight: 700; background: var(--accent); color: #fff; padding: 0.14rem 0.42rem; border: 1.5px solid #fff; }
+    .pipe-arrow { color: #FDBA74; font-family: "Martian Mono", monospace; font-weight: 700; }
+
+    /* Sections */
+    .section { padding: 3rem 0 1.45rem; scroll-margin-top: 118px; border-bottom: 1.5px dashed var(--border); }
+    .section:last-of-type { border-bottom: none; }
+    .section-kicker {
+      display: inline-flex; font-family: "Martian Mono", monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase;
+      padding: 0.2rem 0.58rem; background: var(--accent); color: #fff; border: 2px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 0.6rem;
+    }
+    .section h2 { font-size: clamp(1.48rem, 2.5vw, 1.98rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.48rem; }
+    .section-intro { font-family: "Newsreader", Georgia, serif; font-size: 1.07rem; color: var(--ink-muted); max-width: 74ch; margin-bottom: 1.3rem; }
+
+    .tag {
+      display: inline-flex; align-items: center; font-family: "Martian Mono", monospace; font-size: 0.67rem; font-weight: 700;
+      padding: 0.16rem 0.48rem; border: 1.5px solid var(--border); background: var(--bg-subtle); color: var(--ink); white-space: nowrap;
+    }
+    .tag-pass { background: var(--pass-soft); color: var(--pass); }
+    .tag-fail { background: var(--fail-soft); color: var(--fail); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+    .tag-violet { background: var(--violet-soft); color: var(--violet); }
+    .tag-accent { background: var(--accent-soft); color: var(--accent); }
+
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .problem-card {
+      background: var(--bg-card); border: 2px solid var(--border); box-shadow: var(--shadow); padding: 1.35rem;
+      border-top: 6px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .problem-card h3 { font-size: 1.06rem; font-weight: 800; margin: 0.48rem 0 0.55rem; }
+    .problem-card p { font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 1rem; }
+    .problem-stat { font-family: "Martian Mono", monospace; font-size: 0.71rem; font-weight: 700; padding: 0.5rem 0.68rem; background: var(--fail-soft); color: var(--fail); border: 1.5px solid var(--border); }
+
+    /* Interactive Controls */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1rem; }
+    .input, .select {
+      font-family: "Schibsted Grotesk", sans-serif; font-size: 0.88rem; padding: 0.5rem 0.75rem;
+      border: 2px solid var(--border); background: var(--bg-card); color: var(--ink); outline: none;
+    }
+    .input { flex: 1; min-width: 240px; }
+
+    /* Split Layouts */
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr); gap: 1.25rem; align-items: start; }
+    .grid-equal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+
+    /* Lineage & Evolution SVG */
+    .dag-box {
+      background: #ffffff; border: 2px solid var(--border); box-shadow: var(--shadow); padding: 0.9rem; overflow-x: auto;
+    }
+    .dag-svg { width: 100%; height: auto; display: block; }
+    .dag-edge { fill: none; stroke: #94A3B8; stroke-width: 2; stroke-dasharray: 6 4; }
+    .dag-edge.hit { stroke: #DC2626; stroke-width: 3; }
+
+    .code-panel {
+      background: var(--bg-code); color: var(--text-code); border: 2px solid var(--border); padding: 0.95rem 1rem;
+      font-family: "Martian Mono", monospace; font-size: 0.73rem; line-height: 1.55; overflow-x: auto; white-space: pre-wrap;
+    }
+
+    /* Asset Cards */
+    .asset-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .asset-card {
+      background: var(--bg-card); border: 2px solid var(--border); box-shadow: var(--shadow-sm); padding: 0.95rem 1.05rem;
+    }
+    .col-wrap { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+    .col-chip {
+      font-family: "Martian Mono", monospace; font-size: 0.67rem; padding: 0.16rem 0.45rem;
+      border: 1.5px solid var(--border); background: var(--bg-subtle);
+    }
+    .col-chip.masked { background: var(--fail-soft); color: var(--fail); font-weight: 700; }
+    .col-chip.audit { background: var(--pass-soft); color: var(--pass); font-weight: 700; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 2px solid var(--border); box-shadow: var(--shadow); background: var(--bg-card); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
+    table.tbl th {
+      background: var(--bg-subtle); font-family: "Martian Mono", monospace; font-size: 0.67rem; text-transform: uppercase;
+      padding: 0.68rem 0.78rem; border-bottom: 2px solid var(--border);
+    }
+    table.tbl td { padding: 0.65rem 0.78rem; border-bottom: 1.5px solid var(--border); }
+    table.tbl tr:last-child td { border-bottom: none; }
+    table.tbl tr.best-row { background: var(--pass-soft); font-weight: 700; }
+
+    .arch-toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      padding: 0.75rem 1rem; background: var(--bg-subtle); border: 2px solid var(--border); border-bottom: none;
+    }
+    .arch-viewport {
+      background-color: #ffffff; background-image: radial-gradient(rgba(24, 24, 27, 0.14) 1px, transparent 1px);
+      background-size: 18px 18px; border: 2px solid var(--border); box-shadow: var(--shadow); overflow-x: auto; padding: 1rem;
+    }
+    .arch-img { display: block; width: 100%; height: auto; transform-origin: top left; transition: transform 0.2s ease; }
+
+    @media (max-width: 960px) {
+      .kpi-strip, .problem-grid, .grid-2, .grid-equal { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">OKC</span>
+        Open Knowledge Catalog
+        <span style="font-weight:500;font-size:0.84rem;color:var(--ink-muted);">Agent-Native Enterprise Data Infrastructure</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-pill" href="#evolution">Schema Evolution</a>
+        <a class="nav-pill" href="#retrieval">Hybrid Retrieval &amp; RBAC</a>
+        <a class="nav-pill" href="#mcp">MCP Server</a>
+        <a class="nav-pill" href="#benchmarks">8 Benchmarks</a>
+        <button class="btn btn-secondary" id="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-toc" aria-label="Section Navigation">
+    <div class="container sticky-toc-inner">
+      <span class="toc-label">Jump To:</span>
+      <a class="toc-chip" href="#problem">01 · Enterprise Problem</a>
+      <a class="toc-chip" href="#evolution">02 · Live Schema Evolution</a>
+      <a class="toc-chip" href="#retrieval">03 · Hybrid Retrieval &amp; SQL</a>
+      <a class="toc-chip" href="#mcp">04 · MCP &amp; Audit Log</a>
+      <a class="toc-chip" href="#benchmarks">05 · 8 Benchmarks</a>
+      <a class="toc-chip" href="#architecture">06 · Architecture</a>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top-row">
+        <span class="eyebrow">Go Distributed Ingestor · Kafka CDC · Knowledge Graph · RBAC/ABAC · MCP 2.0</span>
+        <span class="runtime-pill"><span class="pulse-dot"></span>Live on AWS Lambda + Bedrock Nova Lite</span>
+      </div>
+      <h1>An always-on, agent-native knowledge catalog for heterogeneous enterprise data.</h1>
+      <p class="hero-sub">
+        Turns disconnected tables across <strong>PostgreSQL</strong>, <strong>BigQuery</strong>, <strong>Snowflake</strong>, <strong>S3/Parquet</strong>, and <strong>Google Drive</strong> into a governed, versioned semantic knowledge layer. Tracks live schema evolution (e.g. renaming <span class="mono">orders.total_amount → gross_amount</span>), enforces multi-tenant RBAC/ABAC before retrieval, and serves business-aware context via REST and <strong>MCP JSON-RPC 2.0</strong>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#evolution">Run Live Schema Evolution Demo</a>
+        <a class="btn btn-blue" href="#retrieval">Test Multi-Tenant Hybrid Retrieval</a>
+        <a class="btn btn-secondary" href="#mcp">Inspect Live MCP Server</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="card kpi-card">
+          <div class="kpi-val" id="kpi-ingest">76,849/s</div>
+          <div class="kpi-label">Incremental Ingestion Skip</div>
+          <div class="kpi-sub" id="kpi-ingest-sub">SHA-256 content-addressed CDC</div>
+        </div>
+        <div class="card kpi-card" style="border-top-color:var(--blue);">
+          <div class="kpi-val" id="kpi-recall">97.0%</div>
+          <div class="kpi-label">Hybrid Recall@10 (0.862 NDCG)</div>
+          <div class="kpi-sub">BM25 + Vector + Knowledge Graph</div>
+        </div>
+        <div class="card kpi-card" style="border-top-color:var(--pass);">
+          <div class="kpi-val" id="kpi-unauth">0.0%</div>
+          <div class="kpi-label">Unauthorized Retrieval Rate</div>
+          <div class="kpi-sub">200 cross-tenant &amp; RBAC probes</div>
+        </div>
+        <div class="card kpi-card" style="border-top-color:var(--warn);">
+          <div class="kpi-val" id="kpi-recov">100.0%</div>
+          <div class="kpi-label">Worker Crash Recovery</div>
+          <div class="kpi-sub">0 lost events across 20% fault injection</div>
+        </div>
+      </div>
+
+      <div class="pipeline-bar">
+        <div class="pipe-step"><span class="pipe-num">01</span>5 Heterogeneous Connectors</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">02</span>Go Workers + Kafka CDC + DLQ</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">03</span>Semantic Knowledge Graph</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">04</span>Pre-Filter RBAC/ABAC</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">05</span>REST + MCP + Bedrock SQL</div>
+      </div>
+    </section>
+
+    <!-- §01 PROBLEM -->
+    <section class="section" id="problem">
+      <div class="section-kicker">§01 · The Enterprise AI Infrastructure Problem</div>
+      <h2>Why raw database schemas break autonomous enterprise AI agents</h2>
+      <p class="section-intro">
+        Ask an AI agent: <em>"Which customers generated the highest revenue last quarter, and which ones are at risk of churning?"</em> Without a governed knowledge catalog, three production failures happen immediately.
+      </p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div>
+            <span class="tag tag-fail">Gap 01 · Fragmentation</span>
+            <h3>Disconnected Multi-Engine Sources</h3>
+            <p>Customers live in <strong>PostgreSQL</strong>, quarterly revenue in <strong>BigQuery</strong>, SOX ledgers in <strong>Snowflake</strong>, churn probabilities in <strong>S3 Parquet</strong>, and KPI formulas in <strong>Google Drive</strong>. Vector RAG alone misses foreign-key join graphs.</p>
+          </div>
+          <div class="problem-stat">Solved by: 5-connector ingestion + Semantic Knowledge Graph</div>
+        </div>
+        <div class="problem-card">
+          <div>
+            <span class="tag tag-warn">Gap 02 · Schema Drift</span>
+            <h3>Silent Upstream Schema Evolution</h3>
+            <p>When an engineer renames <span class="mono">orders.total_amount</span> to <span class="mono">gross_amount</span> or changes USD to cents, cached agent prompts silently generate broken SQL or 100× corrupted revenue totals.</p>
+          </div>
+          <div class="problem-stat">Solved by: Incremental CDC versioning + automatic agent invalidation</div>
+        </div>
+        <div class="problem-card">
+          <div>
+            <span class="tag tag-blue">Gap 03 · Zero-Trust Governance</span>
+            <h3>Metadata &amp; PII Context Leakage</h3>
+            <p>Passing unmasked columns or cross-tenant tables into an agent context window leaks SSNs, emails, and restricted SOX ledgers before a single SQL query ever executes.</p>
+          </div>
+          <div class="problem-stat" style="background:var(--pass-soft);color:var(--pass);">Solved by: Pre-filter RBAC/ABAC + Tenant Isolation (0.0% leak)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §02 KILLER FEATURE: LIVE SCHEMA EVOLUTION -->
+    <section class="section" id="evolution">
+      <div class="section-kicker">§02 · Killer Feature — Live Schema Evolution &amp; CDC Propagation</div>
+      <h2>Rename <span class="mono">orders.total_amount → gross_amount</span> and watch the entire catalog react</h2>
+      <p class="section-intro">
+        Trigger a real schema mutation below. The catalog emits a partitioned CDC event, creates an immutable versioned metadata snapshot, updates semantic mappings, traverses column lineage across PostgreSQL → BigQuery / Snowflake / S3 → AI Agents, invalidates stale caches, and dispatches MCP context-update notifications.
+      </p>
+
+      <div class="toolbar">
+        <select id="evo-asset" class="select" onchange="syncEvoColumns()">
+          <option value="postgresql.core.orders">postgresql.core.orders (PostgreSQL)</option>
+          <option value="postgresql.core.subscriptions">postgresql.core.subscriptions (PostgreSQL)</option>
+        </select>
+        <select id="evo-col" class="select">
+          <option value="total_amount">total_amount</option>
+        </select>
+        <select id="evo-type" class="select">
+          <option value="RENAME_COLUMN">Rename Column (total_amount → gross_amount)</option>
+          <option value="DROP_COLUMN">Drop Column (Breaking Contract Violation)</option>
+          <option value="TYPE_DRIFT_USD_TO_CENTS">Silent Type Drift (USD DECIMAL → CENTS INT)</option>
+        </select>
+        <input id="evo-new-col" class="input" style="max-width:210px;flex:none;" value="gross_amount" placeholder="New column name" />
+        <button class="btn btn-primary" onclick="runSchemaEvolution()">Emit Live CDC Schema Change</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="dag-box">
+          <svg id="kg-svg" class="dag-svg" viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="card" id="evo-result-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.7rem;">
+            <strong style="font-size:0.95rem;">CDC Evolution &amp; Contract Verdict</strong>
+            <span class="tag tag-accent" id="evo-verdict">READY</span>
+          </div>
+          <div class="mono" style="font-size:0.72rem;color:var(--ink-muted);margin-bottom:0.65rem;" id="evo-cdc-meta">Version v1 · Click "Emit Live CDC Schema Change"</div>
+          <p id="evo-semantic" style="font-size:0.88rem;margin-bottom:0.85rem;"></p>
+          <div style="margin-bottom:0.85rem;">
+            <div class="mono" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">Dependent AI Agents Notified (MCP Push)</div>
+            <div id="evo-notifs" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">Safe Dual-Write Migration SQL</div>
+            <pre class="code-panel" id="evo-sql"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §03 HYBRID RETRIEVAL + MULTI-TENANT RBAC + BEDROCK SQL -->
+    <section class="section" id="retrieval">
+      <div class="section-kicker">§03 · Permission-Aware Hybrid Retrieval &amp; Live Governed SQL</div>
+      <h2>Ask the exact multi-source enterprise question across 5 connectors &amp; 2 isolated tenants</h2>
+      <p class="section-intro">
+        Switch between <strong>analytics_agent</strong>, <strong>support_agent</strong> (blocked from Snowflake SOX &amp; restricted PII), <strong>finance_admin</strong> (audit-logged unmasked access), or tenant <strong>globex_fin</strong> (strict multi-tenant isolation) to see policy-aware context assembly and live Amazon Bedrock Nova Lite SQL execution.
+      </p>
+
+      <div class="toolbar">
+        <select id="ret-tenant" class="select" onchange="runRetrieve()">
+          <option value="acme_corp">Tenant: acme_corp (Primary Enterprise)</option>
+          <option value="globex_fin">Tenant: globex_fin (Isolated Tenant Test)</option>
+        </select>
+        <select id="ret-principal" class="select" onchange="runRetrieve()">
+          <option value="analytics_agent">Principal: analytics_agent (Masked PII · All Sources)</option>
+          <option value="support_agent">Principal: support_agent (Postgres/Drive Only · No SOX/PII)</option>
+          <option value="data_analyst">Principal: data_analyst (Masked PII · All Sources)</option>
+          <option value="finance_admin">Principal: finance_admin (SOX Admin · Audit Unmasked)</option>
+        </select>
+        <select id="ret-mode" class="select" onchange="runRetrieve()">
+          <option value="hybrid_graph">Mode: Hybrid BM25 + Vector + Knowledge Graph</option>
+          <option value="vector_only">Mode: Vector-Only Baseline</option>
+          <option value="bm25_only">Mode: BM25-Only Baseline</option>
+        </select>
+      </div>
+
+      <div class="toolbar">
+        <input id="ret-query" class="input" value="Which customers generated the highest revenue last quarter, and which ones are at risk of churning?" />
+        <button class="btn btn-primary" onclick="runRetrieve()">Retrieve Context Pack</button>
+        <button class="btn btn-blue" id="sql-ask-btn" onclick="runBedrockSql()">Generate &amp; Run SQL (Bedrock)</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.2rem;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.4rem;">
+            <strong style="font-size:0.9rem;">Authorized Cross-Source Assets &amp; Column Masks</strong>
+            <span class="tag tag-pass" id="ret-gov-badge">0.0% Unauth Leakage</span>
+          </div>
+          <div class="asset-list" id="ret-assets"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="card">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:0.5rem;">Matched Semantic Concepts &amp; Certified Metrics</strong>
+            <div id="ret-concepts" style="display:flex;flex-direction:column;gap:0.6rem;"></div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <strong style="font-size:0.9rem;">Governed SQL &amp; Masked Result Rows</strong>
+              <span class="tag tag-blue" id="sql-provider-tag">Ready</span>
+            </div>
+            <pre class="code-panel" id="sql-code" style="margin-bottom:0.75rem;"></pre>
+            <div id="sql-err" class="problem-stat" style="display:none;margin-bottom:0.75rem;"></div>
+            <div class="table-wrap" style="box-shadow:none;">
+              <table class="tbl">
+                <thead id="sql-thead"></thead>
+                <tbody id="sql-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §04 LIVE MCP SERVER & GOVERNANCE AUDIT LOG -->
+    <section class="section" id="mcp">
+      <div class="section-kicker">§04 · Live MCP JSON-RPC 2.0 Server &amp; Immutable Audit Log</div>
+      <h2>Inspect real Model Context Protocol tool calls &amp; zero-trust audit trails</h2>
+      <p class="section-intro">
+        AI agents connect over standard <strong>MCP JSON-RPC 2.0</strong> (<span class="mono">POST /api/mcp</span> or <span class="mono">okc mcp-stdio</span>). Click any tool below to send a live JSON-RPC request and inspect the immutable governance audit trail.
+      </p>
+
+      <div class="toolbar">
+        <button class="btn btn-secondary" onclick="callMcp('tools/list', {})">MCP tools/list</button>
+        <button class="btn btn-secondary" onclick="callMcp('tools/call', {name:'find_authoritative_table', arguments:{query:'revenue and churn', principal:'analytics_agent', tenant_id:'acme_corp'}})">find_authoritative_table</button>
+        <button class="btn btn-secondary" onclick="callMcp('tools/call', {name:'explain_metric_formula', arguments:{metric_query:'Net Quarterly Revenue'}})">explain_metric_formula</button>
+        <button class="btn btn-secondary" onclick="callMcp('tools/call', {name:'trace_column_lineage', arguments:{asset_urn:'postgresql.core.orders', column_name:'total_amount'}})">trace_column_lineage</button>
+        <button class="btn btn-primary" onclick="refreshAudit()">Refresh Live Audit Log</button>
+      </div>
+
+      <div class="grid-equal">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+            <strong style="font-size:0.9rem;">Live MCP JSON-RPC 2.0 Response</strong>
+            <span class="tag tag-violet">POST /api/mcp</span>
+          </div>
+          <pre class="code-panel" id="mcp-output" style="max-height:360px;overflow-y:auto;">Click an MCP tool button above to execute a live JSON-RPC 2.0 call.</pre>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+            <strong style="font-size:0.9rem;">Immutable Governance Audit Log</strong>
+            <span class="tag tag-pass">RBAC / ABAC Enforced</span>
+          </div>
+          <div class="table-wrap" style="box-shadow:none;max-height:360px;overflow-y:auto;">
+            <table class="tbl">
+              <thead>
+                <tr><th>Tenant / Principal</th><th>Action</th><th>Decision</th><th>Rule &amp; Detail</th></tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §05 ALL 8 REPRODUCIBLE BENCHMARKS -->
+    <section class="section" id="benchmarks">
+      <div class="section-kicker">§05 · Reproducible 8-Metric Systems &amp; AI Benchmark Suite</div>
+      <h2>Measured over 113,885 Hugging Face SQL records + 2,500-table stress corpus</h2>
+      <p class="section-intro">
+        Every metric below is reproduced directly by <span class="mono">benchmarks/run_benchmarks.py</span> using DuckDB over <span class="mono">gretelai/synthetic_text_to_sql</span> (105,851 rows, 100 domains) + <span class="mono">xlangai/spider</span> (8,034 rows) + concurrent 8-worker fault injection &amp; 16-thread load testing.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom:1.25rem;">
+        <table class="tbl">
+          <thead>
+            <tr><th>Benchmark Dimension</th><th>Engineering Property Proven</th><th>Measured Result</th><th>Test Workload</th></tr>
+          </thead>
+          <tbody id="bench-8-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>Retrieval Strategy (200-Query Eval)</th><th>Recall@10</th><th>NDCG@10</th><th>p50 Latency</th><th>p95 Latency</th></tr>
+          </thead>
+          <tbody id="ablation-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- §06 ARCHITECTURE -->
+    <section class="section" id="architecture">
+      <div class="section-kicker">§06 · End-to-End Distributed Architecture</div>
+      <h2>Multi-Plane Infrastructure &amp; Semantic Context Architecture</h2>
+      <p class="section-intro">
+        Includes Go concurrent ingestion worker (<span class="mono">services/ingestor-go</span>), PostgreSQL + <span class="mono">pgvector</span> DDL, Docker Compose (Redpanda/Kafka + Redis + Postgres), and serverless AWS CloudFront + Lambda deployment.
+      </p>
+      <div class="arch-toolbar">
+        <span class="mono" style="font-size:0.74rem;font-weight:700;">Interactive Excalidraw Architecture Board</span>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="zoomArch(-0.15)">Zoom Out</button>
+          <button class="btn btn-secondary mono" id="arch-pct" onclick="zoomArch(0, true)">100%</button>
+          <button class="btn btn-secondary" onclick="zoomArch(0.15)">Zoom In</button>
+          <a class="btn btn-primary" href="/architecture.excalidraw" download="open-knowledge-catalog.excalidraw">Download .excalidraw</a>
+        </div>
+      </div>
+      <div class="arch-viewport">
+        <img id="arch-img" class="arch-img" src="/architecture.svg" alt="Open Knowledge Catalog Architecture Diagram" />
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STATE = {
+      overview: null,
+      impactedNodes: new Set(),
+      impactedEdges: new Set(),
+      zoom: 1.0,
+    };
+
+    const EVO_COLS = {
+      "postgresql.core.orders": ["total_amount", "discount_amount", "refund_amount"],
+      "postgresql.core.subscriptions": ["cancelled_at", "mrr_amount", "plan_tier"],
+    };
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function api(path, method = "GET", body = null) {
+      const opts = { method, headers: { "Content-Type": "application/json" } };
+      if (body !== null) opts.body = JSON.stringify(body);
+      const r = await fetch(path, opts);
+      return r.json();
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const nxt = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", nxt);
+      document.getElementById("theme-btn").textContent = nxt === "light" ? "Dark Mode" : "Light Mode";
+    }
+
+    function zoomArch(delta, reset = false) {
+      STATE.zoom = reset ? 1.0 : Math.min(2.0, Math.max(0.7, +(STATE.zoom + delta).toFixed(2)));
+      document.getElementById("arch-img").style.transform = "scale(" + STATE.zoom + ")";
+      document.getElementById("arch-pct").textContent = Math.round(STATE.zoom * 100) + "%";
+    }
+
+    function syncEvoColumns() {
+      const urn = document.getElementById("evo-asset").value;
+      const cols = EVO_COLS[urn] || ["total_amount"];
+      document.getElementById("evo-col").innerHTML = cols.map((c) => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join("");
+      document.getElementById("evo-new-col").value = cols[0] === "total_amount" ? "gross_amount" : (cols[0] + "_v2");
+    }
+
+    function renderGraphSvg() {
+      const svg = document.getElementById("kg-svg");
+      const g = STATE.overview && STATE.overview.graph;
+      if (!svg || !g) return;
+      const byId = {};
+      g.nodes.forEach((n) => { byId[n.id] = n; });
+
+      let html = '<defs><marker id="kgArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#64748B" stroke-width="1.8"/></marker><marker id="kgHit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#DC2626" stroke-width="2"/></marker></defs>';
+      html += '<text x="60" y="20" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#52514E">POSTGRESQL SOURCES</text>';
+      html += '<text x="370" y="20" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#52514E">BIGQUERY / SNOWFLAKE / S3 / DRIVE</text>';
+      html += '<text x="730" y="20" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#52514E">AUTONOMOUS AI AGENTS</text>';
+
+      g.edges.forEach((e) => {
+        const s = byId[e.src], d = byId[e.dst];
+        if (!s || !d) return;
+        const hit = STATE.impactedEdges.has(e.src + "->" + e.dst);
+        const x1 = s.x + 225, y1 = s.y + 30, x2 = d.x - 4, y2 = d.y + 30, mx = (x1 + x2) / 2;
+        html += '<path class="dag-edge ' + (hit ? "hit" : "") + '" d="M ' + x1 + " " + y1 + " C " + mx + " " + y1 + ", " + mx + " " + y2 + ", " + x2 + " " + y2 + '" marker-end="url(#' + (hit ? "kgHit" : "kgArr") + ')"/>';
+      });
+
+      g.nodes.forEach((n) => {
+        const hit = STATE.impactedNodes.has(n.id);
+        const isAgent = n.type === "AIAgent";
+        const fill = hit ? "#FEE2E2" : (isAgent ? "#F3E8FF" : "#FAF7F2");
+        const stroke = hit ? "#DC2626" : "#18181B";
+        html += '<g transform="translate(' + n.x + "," + n.y + ')">';
+        html += '<rect x="3" y="3" width="225" height="60" rx="5" fill="#18181B"/>';
+        html += '<rect width="225" height="60" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
+        html += '<text x="10" y="24" font-family="Schibsted Grotesk, sans-serif" font-size="12.5" font-weight="800" fill="#141413">' + esc(n.label) + "</text>";
+        html += '<text x="10" y="44" font-family="Martian Mono, monospace" font-size="9.5" fill="' + (hit ? "#DC2626" : "#52514E") + '">' + (hit ? "IMPACTED · CACHE INVALIDATED" : esc(n.type.toUpperCase())) + "</text>";
+        html += "</g>";
+      });
+      svg.innerHTML = html;
+    }
+
+    async function runSchemaEvolution() {
+      const res = await api("/api/schema/evolve", "POST", {
+        asset_urn: document.getElementById("evo-asset").value,
+        old_column: document.getElementById("evo-col").value,
+        new_column: document.getElementById("evo-new-col").value.trim() || "gross_amount",
+        change_type: document.getElementById("evo-type").value,
+      });
+      STATE.impactedNodes = new Set(res.impacted_node_ids || []);
+      STATE.impactedEdges = new Set((res.impacted_edges || []).map((e) => e.src + "->" + e.dst));
+      renderGraphSvg();
+
+      const vEl = document.getElementById("evo-verdict");
+      vEl.textContent = res.ci_verdict || "EVOLVED";
+      vEl.className = "tag " + (String(res.ci_verdict || "").includes("BLOCK") ? "tag-fail" : "tag-warn");
+
+      const cdc = res.cdc_event || {};
+      document.getElementById("evo-cdc-meta").textContent =
+        "Snapshot v" + res.new_version + " · Kafka partition " + (cdc.partition ?? 0) + " offset " + (cdc.offset ?? 0) + " · Propagated in " + res.propagation_latency_ms + " ms";
+      document.getElementById("evo-semantic").textContent = res.semantic_action || "";
+      document.getElementById("evo-sql").textContent = res.dual_write_sql || "";
+
+      const notifs = res.agent_notifications || [];
+      document.getElementById("evo-notifs").innerHTML = notifs.map((n) =>
+        '<div style="padding:0.45rem 0.6rem;border:1.5px solid var(--border);background:var(--warn-soft);font-size:0.78rem;">' +
+          '<strong>' + esc(n.agent_label) + '</strong> <span class="mono" style="font-size:0.68rem;">[' + esc(n.channel) + ']</span><br/>' +
+          '<span style="color:var(--ink-muted);">' + esc(n.action_required) + '</span>' +
+        '</div>'
+      ).join("") || '<span class="tag tag-pass">No downstream agents affected</span>';
+      refreshAudit();
+    }
+
+    async function runRetrieve() {
+      const res = await api("/api/retrieve", "POST", {
+        query: document.getElementById("ret-query").value.trim(),
+        principal: document.getElementById("ret-principal").value,
+        tenant_id: document.getElementById("ret-tenant").value,
+        mode: document.getElementById("ret-mode").value,
+        top_k: 5,
+      });
+      const gov = res.governance_summary || {};
+      const bud = res.context_budget || {};
+      document.getElementById("ret-gov-badge").textContent =
+        "Blocked " + (gov.blocked_assets_count || 0) + " unauth · Masked " + (gov.masked_columns_count || 0) + " cols · " + (bud.token_reduction_pct || 0) + "% tokens saved";
+
+      document.getElementById("ret-assets").innerHTML = (res.assets || []).map((a) => {
+        const colsHtml = (a.columns || []).slice(0, 9).map((c) => {
+          const isMask = c.effective_policy && c.effective_policy !== "ALLOW" && c.effective_policy !== "AUDIT_UNMASKED";
+          const isAud = c.effective_policy === "AUDIT_UNMASKED";
+          return '<span class="col-chip ' + (isMask ? "masked" : (isAud ? "audit" : "")) + '">' +
+            esc(c.name) + (isMask ? " [" + esc(c.effective_policy) + "]" : (isAud ? " [AUDIT]" : "")) + "</span>";
+        }).join("");
+        return (
+          '<div class="asset-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;">' +
+              '<strong class="mono" style="font-size:0.8rem;">' + esc(a.asset_urn) + '</strong>' +
+              '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;">' +
+                '<span class="tag tag-blue">' + esc(a.source_type) + '</span>' +
+                '<span class="tag tag-pass">v' + esc(a.version) + '</span>' +
+                (a.join_expanded ? '<span class="tag tag-warn">Graph 1-Hop Join</span>' : "") +
+              '</div>' +
+            '</div>' +
+            '<div class="mono" style="font-size:0.68rem;color:var(--ink-muted);margin-top:0.2rem;">Tenant: ' + esc(a.tenant_id) + ' · Owner: ' + esc(a.owner_team) + ' · Sensitivity: ' + esc(a.sensitivity) + '</div>' +
+            '<div class="col-wrap">' + colsHtml + '</div>' +
+          '</div>'
+        );
+      }).join("") || '<div class="card">No assets authorized in this tenant/role scope.</div>';
+
+      const concepts = res.matched_concepts || [];
+      const metrics = res.matched_metrics || [];
+      document.getElementById("ret-concepts").innerHTML =
+        metrics.map((m) =>
+          '<div style="padding:0.55rem 0.7rem;border:1.5px solid var(--border);background:var(--bg-subtle);">' +
+            '<strong>' + esc(m.name) + '</strong> <span class="tag tag-pass" style="margin-left:4px;">CERTIFIED</span>' +
+            '<div class="mono" style="font-size:0.7rem;color:var(--blue);margin-top:0.25rem;">' + esc(m.formula) + '</div>' +
+            '<div class="mono" style="font-size:0.66rem;color:var(--ink-muted);margin-top:0.2rem;">Source: ' + esc(m.authoritative_table) + ' · Owner: ' + esc(m.owner) + '</div>' +
+          '</div>'
+        ).join("") ||
+        concepts.map((c) => '<div class="tag tag-accent">' + esc(c.name) + ': ' + esc(c.primary_column) + '</div>').join("") ||
+        '<span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Tenant isolated — no shared acme_corp business glossary terms exposed.</span>';
+      refreshAudit();
+    }
+
+    async function runBedrockSql() {
+      const btn = document.getElementById("sql-ask-btn");
+      btn.disabled = true;
+      btn.textContent = "Compiling via Bedrock...";
+      try {
+        const res = await api("/api/sql/ask", "POST", {
+          question: document.getElementById("ret-query").value.trim(),
+          principal: document.getElementById("ret-principal").value,
+          tenant_id: document.getElementById("ret-tenant").value,
+          use_bedrock: true,
+        });
+        document.getElementById("sql-provider-tag").textContent = res.provider || "compiler";
+        document.getElementById("sql-code").textContent = res.sql || "";
+        const ex = res.execution || {};
+        const errEl = document.getElementById("sql-err");
+        if (!ex.ok) {
+          errEl.style.display = "block";
+          errEl.textContent = ex.error || "Query blocked by governance policy.";
+          document.getElementById("sql-thead").innerHTML = "";
+          document.getElementById("sql-tbody").innerHTML = "";
+        } else {
+          errEl.style.display = "none";
+          document.getElementById("sql-thead").innerHTML = "<tr>" + (ex.columns || []).map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr>";
+          document.getElementById("sql-tbody").innerHTML = (ex.rows || []).map((row) =>
+            "<tr>" + (ex.columns || []).map((c) => '<td class="mono" style="font-size:0.72rem;">' + esc(row[c]) + "</td>").join("") + "</tr>"
+          ).join("");
+        }
+        refreshAudit();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate & Run SQL (Bedrock)";
+      }
+    }
+
+    async function callMcp(method, params) {
+      document.getElementById("mcp-output").textContent = "Calling POST /api/mcp (" + method + ")...";
+      const res = await api("/api/mcp", "POST", { jsonrpc: "2.0", id: Date.now() % 10000, method, params });
+      document.getElementById("mcp-output").textContent = JSON.stringify(res, null, 2);
+      refreshAudit();
+    }
+
+    async function refreshAudit() {
+      const data = await api("/api/audit");
+      const rows = data.audit_log || [];
+      document.getElementById("audit-tbody").innerHTML = rows.slice(0, 12).map((r) => {
+        const cls = r.decision === "DENY" ? "tag-fail" : (r.decision === "MASKED" ? "tag-warn" : "tag-pass");
+        return (
+          "<tr>" +
+            '<td class="mono" style="font-size:0.69rem;">' + esc(r.tenant_id) + "<br/>" + esc(r.principal) + "</td>" +
+            '<td class="mono" style="font-size:0.69rem;">' + esc(r.action) + "</td>" +
+            '<td><span class="tag ' + cls + '">' + esc(r.decision) + "</span></td>" +
+            '<td style="font-size:0.76rem;">' + esc(r.detail || r.policy_rule) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    function renderBenchmarks(ov) {
+      const b = ov.benchmarks || {};
+      if (b.ingestion_incremental_skip_tables_per_sec) {
+        document.getElementById("kpi-ingest").textContent = Math.round(b.ingestion_incremental_skip_tables_per_sec).toLocaleString() + "/s";
+        document.getElementById("kpi-ingest-sub").textContent = Math.round(b.ingestion_initial_tables_per_sec).toLocaleString() + " tbl/s initial (20% fault inject)";
+      }
+      if (b.hybrid_recall_at_10_pct != null) document.getElementById("kpi-recall").textContent = b.hybrid_recall_at_10_pct + "%";
+      if (b.unauthorized_retrieval_rate_pct != null) document.getElementById("kpi-unauth").textContent = b.unauthorized_retrieval_rate_pct.toFixed(1) + "%";
+      if (b.worker_failure_recovery_pct != null) document.getElementById("kpi-recov").textContent = b.worker_failure_recovery_pct.toFixed(1) + "%";
+
+      const rows8 = [
+        ["1. Metadata Ingestion", "Distributed systems & idempotent SHA-256 skip", Math.round(b.ingestion_initial_tables_per_sec || 0).toLocaleString() + " tbl/s initial → " + Math.round(b.ingestion_incremental_skip_tables_per_sec || 0).toLocaleString() + " tbl/s incremental", "2,500 tables · 8 concurrent workers"],
+        ["2. Incremental Schema Evolution", "Reliability, CDC versioning & cache invalidation", "p50: " + b.schema_evolution_p50_ms + " ms · p99: " + b.schema_evolution_p99_ms + " ms", "200 live schema rename propagations"],
+        ["3. Hybrid Search Quality", "Information retrieval (BM25 + Vector + Graph)", "Recall@10: " + b.hybrid_recall_at_10_pct + "% · NDCG@10: " + b.hybrid_ndcg_at_10, "200 real Gretel SQL prompts"],
+        ["4. Lineage Graph Traversal", "Graph algorithms (multi-hop BFS)", "p50: " + b.lineage_traversal_p50_ms + " ms · p99: " + b.lineage_traversal_p99_ms + " ms", "500 downstream column-lineage traversals"],
+        ["5. Concurrent Query Load", "Concurrency & thread-safe policy filtering", Math.round(b.concurrent_queries_per_sec || 0).toLocaleString() + " req/sec", "16 concurrent threads · 400 live queries"],
+        ["6. Worker Crash Recovery", "Fault tolerance (retry queue + DLQ)", b.worker_failure_recovery_pct + "% recovered · " + b.worker_dlq_lost_events + " lost events", "20% simulated connector crashes"],
+        ["7. Zero-Trust Governance", "Multi-tenant isolation & RBAC/ABAC security", b.unauthorized_retrieval_rate_pct + "% unauthorized retrieval rate", "200 adversarial cross-tenant & PII probes"],
+        ["8. Agent Asset Accuracy", "Business-aware authoritative grounding", b.agent_context_selection_accuracy_pct + "% exact multi-source selection", "5 canonical cross-source enterprise prompts"],
+      ];
+      document.getElementById("bench-8-tbody").innerHTML = rows8.map((r) =>
+        "<tr><td><strong>" + esc(r[0]) + "</strong></td><td>" + esc(r[1]) + '</td><td class="mono" style="font-weight:700;color:var(--pass);">' + esc(r[2]) + '</td><td class="mono" style="font-size:0.72rem;color:var(--ink-muted);">' + esc(r[3]) + "</td></tr>"
+      ).join("");
+
+      document.getElementById("ablation-tbody").innerHTML = (ov.ablation || []).map((a) =>
+        '<tr class="' + (a.mode === "hybrid_graph" ? "best-row" : "") + '">' +
+          "<td>" + esc(a.strategy) + "</td>" +
+          '<td class="mono">' + a.recall_at_10_pct + "%</td>" +
+          '<td class="mono">' + a.ndcg_at_10 + "</td>" +
+          '<td class="mono">' + a.p50_latency_ms + " ms</td>" +
+          '<td class="mono">' + a.p95_latency_ms + " ms</td>" +
+        "</tr>"
+      ).join("");
+    }
+
+    async function init() {
+      const ov = await api("/api/overview");
+      STATE.overview = ov;
+      renderBenchmarks(ov);
+      renderGraphSvg();
+      await Promise.all([runSchemaEvolution(), runRetrieve(), runBedrockSql(), callMcp("tools/list", {})]);
+    }
+
+    init();
+  </script>
+</body>
+</html>

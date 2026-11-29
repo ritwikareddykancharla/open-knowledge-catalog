@@ -1,0 +1,37 @@
+name: Open Knowledge Catalog CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-go-ingestor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Test Go Distributed Ingestion Worker
+        working-directory: services/ingestor-go
+        run: go test -v -race ./...
+
+  test-python-and-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Python unit & integration tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate Excalidraw SVG XML
+        run: python3 scripts/generate_excalidraw_diagram.py
+      - name: Syntax-check inline web JavaScript
+        run: |
+          python3 -c "import re; s=open('web/index.html').read(); m=re.search(r'<script>(.*?)</script>', s, re.S); open('/tmp/okc_app.js','w').write(m.group(1))"
+          node --check /tmp/okc_app.js

@@ -1,0 +1,242 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "open-knowledge-catalog",
+  "elements": [
+    {
+      "id": "src",
+      "type": "rectangle",
+      "x": 36,
+      "y": 115,
+      "width": 236,
+      "height": 116,
+      "strokeColor": "#D94E1F",
+      "backgroundColor": "#FDECE6",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3000
+    },
+    {
+      "id": "src_t",
+      "type": "text",
+      "x": 48,
+      "y": 127,
+      "width": 212,
+      "height": 96,
+      "text": "Heterogeneous Data Sources\nPostgreSQL (orders, customers)\nBigQuery (fct_quarterly_revenue)\nSnowflake (sox_revenue_ledger)\nS3/Parquet + Google Drive RFCs",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "hf",
+      "type": "rectangle",
+      "x": 36,
+      "y": 262,
+      "width": 236,
+      "height": 95,
+      "strokeColor": "#18181B",
+      "backgroundColor": "#FAF7F2",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3001
+    },
+    {
+      "id": "hf_t",
+      "type": "text",
+      "x": 48,
+      "y": 274,
+      "width": 212,
+      "height": 75,
+      "text": "113,885-Row HF Benchmark\ngretelai/text_to_sql (105,851)\nxlangai/spider (8,034 rows)\n2,500-table scale stress suite",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "ing",
+      "type": "rectangle",
+      "x": 340,
+      "y": 115,
+      "width": 264,
+      "height": 116,
+      "strokeColor": "#D97706",
+      "backgroundColor": "#FEF3C7",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3002
+    },
+    {
+      "id": "ing_t",
+      "type": "text",
+      "x": 352,
+      "y": 127,
+      "width": 240,
+      "height": 96,
+      "text": "Go Ingestor & Event Stream\nPartitioned Kafka / Redpanda log\nSHA-256 idempotent O(1) skip\n76,849 tbl/s incremental skip\nRetry Queue + DLQ (100% recov.)",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "evo",
+      "type": "rectangle",
+      "x": 340,
+      "y": 262,
+      "width": 264,
+      "height": 95,
+      "strokeColor": "#DC2626",
+      "backgroundColor": "#FEE2E2",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3003
+    },
+    {
+      "id": "evo_t",
+      "type": "text",
+      "x": 352,
+      "y": 274,
+      "width": 240,
+      "height": 75,
+      "text": "Schema Evolution Watcher\nDetects total_amount -> gross_amount\nVersioned snapshots (v1 -> v2)\nCache invalidation + Agent notify",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "kg",
+      "type": "rectangle",
+      "x": 674,
+      "y": 115,
+      "width": 266,
+      "height": 116,
+      "strokeColor": "#1D4ED8",
+      "backgroundColor": "#DBEAFE",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3004
+    },
+    {
+      "id": "kg_t",
+      "type": "text",
+      "x": 686,
+      "y": 127,
+      "width": 242,
+      "height": 96,
+      "text": "Metadata Store & Knowledge Graph\nPostgreSQL + pgvector (768-dim)\nBusiness Concepts & Certified KPIs\nColumn-level Lineage DAG (0.007ms)\nMulti-tenant isolation (acme/globex)",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "gov",
+      "type": "rectangle",
+      "x": 674,
+      "y": 262,
+      "width": 266,
+      "height": 95,
+      "strokeColor": "#059669",
+      "backgroundColor": "#D1FAE5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3005
+    },
+    {
+      "id": "gov_t",
+      "type": "text",
+      "x": 686,
+      "y": 274,
+      "width": 242,
+      "height": 75,
+      "text": "RBAC / ABAC Policy Engine\nPre-filter authorization (0.0% leak)\nAuto-PII & SOX column masking\nImmutable append-only Audit Log",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "mcp",
+      "type": "rectangle",
+      "x": 1010,
+      "y": 115,
+      "width": 252,
+      "height": 116,
+      "strokeColor": "#6D28D9",
+      "backgroundColor": "#F3E8FF",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3006
+    },
+    {
+      "id": "mcp_t",
+      "type": "text",
+      "x": 1022,
+      "y": 127,
+      "width": 228,
+      "height": 96,
+      "text": "REST + MCP Agent Context API\nHybrid BM25 + Vector + Graph\n97.0% Recall@10 | 0.862 NDCG@10\n5 MCP JSON-RPC 2.0 tools\nLive Amazon Bedrock Nova Lite SQL",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "aws",
+      "type": "rectangle",
+      "x": 1010,
+      "y": 262,
+      "width": 252,
+      "height": 95,
+      "strokeColor": "#18181B",
+      "backgroundColor": "#FAF7F2",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3007
+    },
+    {
+      "id": "aws_t",
+      "type": "text",
+      "x": 1022,
+      "y": 274,
+      "width": 228,
+      "height": 75,
+      "text": "CloudFront + S3 + Lambda\nPrivate S3 OAC + Lambda URL\n22.4 KB gzipped catalog seed\nServerless zero-idle hosting",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#FAF7F2"
+  }
+}
