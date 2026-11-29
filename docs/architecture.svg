@@ -61,7 +61,7 @@
   <text x="354" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Cache invalidation + Agent notify</text>
   <rect x="678" y="119" width="266" height="116" rx="8" fill="#18181B"/>
   <rect x="674" y="115" width="266" height="116" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
-  <text x="688" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Metadata Store &amp; Knowledge Graph</text>
+  <text x="688" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Metadata &amp; Knowledge Graph</text>
   <text x="688" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">PostgreSQL + pgvector (768-dim)</text>
   <text x="688" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Business Concepts &amp; Certified KPIs</text>
   <text x="688" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Column-level Lineage DAG (0.007ms)</text>

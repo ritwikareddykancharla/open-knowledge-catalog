@@ -22,7 +22,7 @@ BOXES: list[dict[str, Any]] = [
      "title": "Schema Evolution Watcher", "sub": "Detects total_amount -> gross_amount\nVersioned snapshots (v1 -> v2)\nCache invalidation + Agent notify"},
 
     {"id": "kg", "x": 674, "y": 115, "w": 266, "h": 116, "fill": "#DBEAFE", "stroke": "#1D4ED8",
-     "title": "Metadata Store & Knowledge Graph", "sub": "PostgreSQL + pgvector (768-dim)\nBusiness Concepts & Certified KPIs\nColumn-level Lineage DAG (0.007ms)\nMulti-tenant isolation (acme/globex)"},
+     "title": "Metadata & Knowledge Graph", "sub": "PostgreSQL + pgvector (768-dim)\nBusiness Concepts & Certified KPIs\nColumn-level Lineage DAG (0.007ms)\nMulti-tenant isolation (acme/globex)"},
     {"id": "gov", "x": 674, "y": 262, "w": 266, "h": 95, "fill": "#D1FAE5", "stroke": "#059669",
      "title": "RBAC / ABAC Policy Engine", "sub": "Pre-filter authorization (0.0% leak)\nAuto-PII & SOX column masking\nImmutable append-only Audit Log"},
 
