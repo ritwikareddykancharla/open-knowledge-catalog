@@ -174,6 +174,27 @@
     .tag-accent { background: var(--accent-soft); color: var(--accent); }
 
     .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .story-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 1.35rem; }
+    .subsys-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.35rem; }
+    .subsys-card {
+      background: var(--bg-card); border: 2px solid var(--border); box-shadow: var(--shadow-sm);
+      padding: 1rem; border-top: 4px solid var(--blue); display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .subsys-card h4 { font-size: 0.92rem; font-weight: 800; line-height: 1.3; }
+    .subsys-card p { font-size: 0.81rem; color: var(--ink-muted); line-height: 1.55; }
+    .callout-guide {
+      background: var(--bg-subtle); border: 2px solid var(--border); border-left: 6px solid var(--accent);
+      box-shadow: var(--shadow-sm); padding: 1rem 1.2rem; margin-bottom: 1.15rem; font-size: 0.9rem;
+    }
+    .callout-guide strong { color: var(--ink); }
+    .callout-guide ul { margin: 0.45rem 0 0 1.2rem; color: var(--ink-muted); }
+    .callout-guide li { margin-bottom: 0.25rem; }
+    @media (max-width: 1080px) {
+      .subsys-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .story-grid, .subsys-grid { grid-template-columns: 1fr; }
+    }
     .problem-card {
       background: var(--bg-card); border: 2px solid var(--border); box-shadow: var(--shadow); padding: 1.35rem;
       border-top: 6px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between;
@@ -326,6 +347,23 @@
         <span class="pipe-arrow">→</span>
         <div class="pipe-step"><span class="pipe-num">05</span>REST + MCP + Bedrock SQL</div>
       </div>
+
+      <div class="story-grid">
+        <div class="card" style="border-top:5px solid var(--fail);">
+          <span class="tag tag-fail" style="margin-bottom:0.5rem;">Without Open Knowledge Catalog</span>
+          <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:0.45rem;">An AI agent gets lost in raw tables &amp; leaks sensitive data</h3>
+          <p class="serif" style="font-size:0.98rem;color:var(--ink-muted);line-height:1.6;">
+            Suppose an executive asks an AI agent: <em>"Which customers generated the highest revenue last quarter, and which ones are at risk of churning?"</em> In a real company, customers live in <strong>PostgreSQL</strong>, revenue marts in <strong>BigQuery</strong>, SOX ledgers in <strong>Snowflake</strong>, churn scores in <strong>S3 Parquet</strong>, and KPI rules in <strong>Google Drive</strong>. A raw LLM doesn't know which table is authoritative, how "revenue" is defined, how tables join, whether it is allowed to see SSNs/emails, or if an engineer renamed a column five minutes ago.
+          </p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--pass);">
+          <span class="tag tag-pass" style="margin-bottom:0.5rem;">With Open Knowledge Catalog</span>
+          <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:0.45rem;">Always-on, governed, business-aware context via REST &amp; MCP</h3>
+          <p class="serif" style="font-size:0.98rem;color:var(--ink-muted);line-height:1.6;">
+            Instead of dumping hundreds of cryptic schemas into an LLM prompt, <strong>Open Knowledge Catalog</strong> continuously crawls all five systems via incremental CDC workers, maps raw columns into a <strong>Semantic Knowledge Graph</strong> (<span class="mono" style="font-size:0.76rem;">orders.total_amount → Revenue</span>, <span class="mono" style="font-size:0.76rem;">subscriptions.cancelled_at → Churn</span>), enforces tenant &amp; column permissions <em>before</em> retrieval, and hands the AI agent the exact verified tables, join keys, formulas, and masked SQL sandbox over <strong>MCP JSON-RPC 2.0</strong>.
+          </p>
+        </div>
+      </div>
     </section>
 
     <!-- §01 PROBLEM -->
@@ -361,6 +399,36 @@
           <div class="problem-stat" style="background:var(--pass-soft);color:var(--pass);">Solved by: Pre-filter RBAC/ABAC + Tenant Isolation (0.0% leak)</div>
         </div>
       </div>
+
+      <h3 style="font-size:1.18rem;font-weight:800;margin-top:1.8rem;margin-bottom:0.25rem;">Inside the Five Subsystems You Can Test Live Below</h3>
+      <p style="font-size:0.9rem;color:var(--ink-muted);">Every layer of Google's Knowledge Catalog architecture is implemented and interactive on this page — backed by real Go + Python code and 113,885 Hugging Face SQL records:</p>
+      <div class="subsys-grid">
+        <div class="subsys-card">
+          <span class="tag tag-accent">A · Ingestion</span>
+          <h4>Universal Incremental Connectors</h4>
+          <p>Extracts schemas across PostgreSQL, BigQuery, Snowflake, S3/Parquet, and Google Drive. Uses SHA-256 content hashing to skip unchanged tables in O(1), with retry queues and a Dead-Letter Queue (DLQ).</p>
+        </div>
+        <div class="subsys-card">
+          <span class="tag tag-blue">B · Ontology</span>
+          <h4>Semantic Knowledge Graph</h4>
+          <p>Turns cryptic column names into business concepts (<strong>orders.total_amount → Revenue</strong>, <strong>cancelled_at → Churn Event</strong>), linking metrics, owners, join keys, and downstream AI agents.</p>
+        </div>
+        <div class="subsys-card">
+          <span class="tag tag-violet">C · Context API</span>
+          <h4>Hybrid Retrieval &amp; MCP Server</h4>
+          <p>Never relies on vector search alone: fuses <strong>BM25 + Vector Cosine + 1-Hop Graph Join Expansion</strong> and exposes 5 standard <strong>MCP JSON-RPC 2.0</strong> tools for autonomous agents.</p>
+        </div>
+        <div class="subsys-card">
+          <span class="tag tag-pass">D · Governance</span>
+          <h4>Zero-Trust RBAC &amp; Tenant Isolation</h4>
+          <p>Enforces tenant boundaries (<span class="mono" style="font-size:0.68rem;">acme_corp</span> vs <span class="mono" style="font-size:0.68rem;">globex_fin</span>) and column-level PII/SOX masking <em>before</em> context leaves the catalog, logging every decision to an immutable audit log.</p>
+        </div>
+        <div class="subsys-card">
+          <span class="tag tag-warn">E · Always-On Sync</span>
+          <h4>Live Schema Evolution CDC</h4>
+          <p>Detects column renames, drops, and silent unit drift via event streams, versions metadata (<span class="mono" style="font-size:0.68rem;">v1 → v2</span>), invalidates stale caches, and notifies dependent AI agents automatically.</p>
+        </div>
+      </div>
     </section>
 
     <!-- §02 KILLER FEATURE: LIVE SCHEMA EVOLUTION -->
@@ -370,6 +438,15 @@
       <p class="section-intro">
         Trigger a real schema mutation below. The catalog emits a partitioned CDC event, creates an immutable versioned metadata snapshot, updates semantic mappings, traverses column lineage across PostgreSQL → BigQuery / Snowflake / S3 → AI Agents, invalidates stale caches, and dispatches MCP context-update notifications.
       </p>
+
+      <div class="callout-guide">
+        <strong>What to Try Here (Walkthrough):</strong>
+        <ul>
+          <li><strong>1. Rename <span class="mono">total_amount → gross_amount</span> (default):</strong> Watch the catalog emit a Kafka CDC event, bump the snapshot to <span class="mono">v2</span>, auto-rebind the <em>Revenue</em> business concept, highlight every downstream BigQuery/Snowflake mart and AI agent in red, and generate safe dual-write migration SQL.</li>
+          <li><strong>2. Switch to <em>Silent Type Drift (USD → CENTS)</em>:</strong> Notice how normal SQL parsers don't catch a currency unit change — the catalog flags a <strong>100× silent revenue corruption</strong> and blocks the PR contract.</li>
+          <li><strong>3. Switch source to <span class="mono">postgresql.core.subscriptions</span> + <span class="mono">Drop cancelled_at</span>:</strong> Watch the blast radius shift specifically onto the <strong>S3 Parquet Churn Feature Store</strong> and <strong>Retention &amp; Churn Copilot</strong>!</li>
+        </ul>
+      </div>
 
       <div class="toolbar">
         <select id="evo-asset" class="select" onchange="syncEvoColumns()">
@@ -418,6 +495,15 @@
       <p class="section-intro">
         Switch between <strong>analytics_agent</strong>, <strong>support_agent</strong> (blocked from Snowflake SOX &amp; restricted PII), <strong>finance_admin</strong> (audit-logged unmasked access), or tenant <strong>globex_fin</strong> (strict multi-tenant isolation) to see policy-aware context assembly and live Amazon Bedrock Nova Lite SQL execution.
       </p>
+
+      <div class="callout-guide">
+        <strong>Try These 3 Live Governance &amp; Retrieval Tests:</strong>
+        <ul>
+          <li><strong>Test 1 (Default — <span class="mono">analytics_agent</span>):</strong> Notice how the retriever pulls authoritative tables across <em>BigQuery, S3 Parquet, Snowflake, and PostgreSQL</em> simultaneously, attaches certified <em>Net Quarterly Revenue</em> and <em>Churn Risk</em> formulas, and masks <span class="mono">ssn_last4</span> (<span class="mono">[REDACTED_PII]</span>), <span class="mono">customer_email</span>, and <span class="mono">customer_name</span> in the live Bedrock SQL output.</li>
+          <li><strong>Test 2 (Switch Principal → <span class="mono">support_agent</span>):</strong> Snowflake SOX ledgers and restricted PII tables are stripped <em>before</em> ranking — the agent never even learns those tables exist.</li>
+          <li><strong>Test 3 (Switch Tenant → <span class="mono">globex_fin</span>):</strong> Multi-tenant isolation immediately blocks all 259 <span class="mono">acme_corp</span> assets and rejects cross-tenant SQL execution with <span class="mono">POL-TENANT-ISOLATION-00</span>.</li>
+        </ul>
+      </div>
 
       <div class="toolbar">
         <select id="ret-tenant" class="select" onchange="runRetrieve()">
@@ -532,13 +618,37 @@
         </table>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" style="margin-bottom:1.25rem;">
         <table class="tbl">
           <thead>
             <tr><th>Retrieval Strategy (200-Query Eval)</th><th>Recall@10</th><th>NDCG@10</th><th>p50 Latency</th><th>p95 Latency</th></tr>
           </thead>
           <tbody id="ablation-tbody"></tbody>
         </table>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card" style="border-top-color:var(--blue);">
+          <div>
+            <span class="tag tag-blue">Trade-Off 01 · Pre-Filter RBAC</span>
+            <h3>Why Policy Filtering Runs Before Ranking</h3>
+            <p>Post-filtering top-K vector hits risks empty results when restricted tables crowd the top ranks and leaks metadata existence. Running tenant + RBAC/ABAC pre-filtering over indexed assets guarantees <strong>0.0% unauthorized retrieval</strong> while preserving top-K recall.</p>
+          </div>
+        </div>
+        <div class="problem-card" style="border-top-color:var(--pass);">
+          <div>
+            <span class="tag tag-pass">Trade-Off 02 · Incremental Hashing</span>
+            <h3>Why Content-Addressed SHA-256 Beats Full Re-Crawls</h3>
+            <p>Full warehouse re-ingestion wastes compute and thrashes vector indices. Computing a canonical SHA-256 over sorted column definitions lets unchanged schemas short-circuit in <strong>O(1) at 76,849 tables/sec</strong>, emitting CDC events only on genuine drift.</p>
+          </div>
+        </div>
+        <div class="problem-card" style="border-top-color:var(--warn);">
+          <div>
+            <span class="tag tag-warn">Trade-Off 03 · Go + Python Split</span>
+            <h3>Separating Distributed Infra from Semantic AI</h3>
+            <p>High-concurrency partitioned connectors, offset tracking, retry queues, and DLQ workers belong in <strong>Go</strong> (<span class="mono">services/ingestor-go</span>, tested with <span class="mono">go test -race</span>), while semantic ontology mapping, hybrid retrieval, MCP serving, and Bedrock SQL live cleanly in <strong>Python</strong>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
